@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "palimpsest"
+version = "0.1.0"
+description = "Static binary analysis for ELF and PE: own x86-64 disassembler, CFG recovery, function discovery, strings, crypto and packer detection"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+palimpsest = "palimpsest.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["palimpsest*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
